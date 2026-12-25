@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ "Edit Expense" if edit_mode else "Add Expense" }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>{{ "Edit Expense" if edit_mode else "Add New Expense" }}</h1>
+
+        {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+        <p class="message">{{ message }}</p>
+        {% endfor %}
+        {% endwith %}
+
+        <form action="{{ url_for('edit_expense', id=expense.id) if edit_mode else url_for('add_expense') }}"
+            method="POST">
+
+            <label>Expense Title</label>
+            <input type="text" name="title" value="{{ expense.title if expense else '' }}"
+                placeholder="Enter expense title" required>
+
+            <label>Amount (₹)</label>
+            <input type="number" name="amount" value="{{ expense.amount if expense else '' }}" min="0.01" step="0.01"
+                required>
+
+            <label>Category</label>
+            <select name="category" required>
+                <option value="">Select Category</option>
+                {% for cat in ["Food", "Travel", "Shopping", "Bills", "Entertainment", "Others"] %}
+                <option value="{{ cat }}" {% if expense and expense.category==cat %}selected{% endif %}>
+                    {{ cat }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label>Date</label>
+            <input type="date" name="date" value="{{ expense.date if expense else '' }}" required>
+
+            <label>Description</label>
+            <textarea name="description"
+                placeholder="Optional description">{{ expense.description if expense else '' }}</textarea>
+
+            <button type="submit">
+                {{ "Update Expense" if edit_mode else "Save Expense" }}
+            </button>
+
+        </form>
+
+        <a href="/expenses">Back to Expenses</a>
+
+    </div>
+</body>
+
+</html>

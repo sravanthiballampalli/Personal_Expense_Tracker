@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top 3 Expenses</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            margin: 0;
+            padding: 30px;
+            color: #253047;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #243b70;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #68738a;
+            margin-bottom: 25px;
+        }
+
+        .back {
+            display: inline-block;
+            background: #4263eb;
+            color: white;
+            padding: 12px 18px;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th,
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #243b70;
+            color: white;
+        }
+
+        .rank {
+            font-weight: bold;
+            color: #4263eb;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                padding: 15px;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Top 3 Highest Expenses</h1>
+
+        <p class="subtitle">
+            Your three highest recorded expenses
+        </p>
+
+        <a href="/" class="back">Back to Dashboard</a>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Expense Title</th>
+                    <th>Amount</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for expense in expenses %}
+
+                <tr>
+                    <td class="rank">
+                        {% if loop.index == 1 %}
+                        🥇 1st
+                        {% elif loop.index == 2 %}
+                        🥈 2nd
+                        {% else %}
+                        🥉 3rd
+                        {% endif %}
+                    </td>
+
+                    <td>{{ expense["title"] }}</td>
+
+                    <td>
+                        ₹{{ "%.2f"|format(expense["amount"]|float) }}
+                    </td>
+
+                    <td>{{ expense["category"] }}</td>
+
+                    <td>{{ expense["date"] }}</td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="5" class="empty">
+                        No expenses available. Please add expenses first.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+</body>
+
+</html>

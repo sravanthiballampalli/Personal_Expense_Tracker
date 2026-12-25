@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Manage Expenses</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Manage Expenses</h1>
+
+        {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+        <p class="message">{{ message }}</p>
+        {% endfor %}
+        {% endwith %}
+
+        <a class="button" href="/">Dashboard</a>
+        <a class="button" href="/add">Add Expense</a>
+
+        <h2>Search and Filter</h2>
+
+        <form action="/expenses" method="GET">
+
+            <label>Search by Title</label>
+            <input type="text" name="search" value="{{ search }}" placeholder="Search expense">
+
+            <label>Category</label>
+            <select name="category">
+                <option value="">All Categories</option>
+                {% for cat in categories %}
+                <option value="{{ cat }}" {% if selected_category==cat %}selected{% endif %}>
+                    {{ cat }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label>From Date</label>
+            <input type="date" name="start_date" value="{{ start_date }}">
+
+            <label>To Date</label>
+            <input type="date" name="end_date" value="{{ end_date }}">
+
+            <button type="submit">Apply Filter</button>
+            <a href="/expenses">Clear</a>
+
+        </form>
+
+        <h2>All Expenses</h2>
+
+        <table>
+            <tr>
+                <th>Title</th>
+                <th>Amount</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+
+            {% for expense in expenses %}
+            <tr>
+                <td>{{ expense.title }}</td>
+                <td>₹{{ "%.2f"|format(expense.amount) }}</td>
+                <td>{{ expense.category }}</td>
+                <td>{{ expense.date }}</td>
+                <td>{{ expense.description }}</td>
+
+                <td>
+                    <a href="/edit/{{ expense.id }}">Edit</a>
+
+                    <form action="/delete/{{ expense.id }}" method="POST"
+                        onsubmit="return confirm('Delete this expense?');">
+                        <button type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6">No expenses found.</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>
+</body>
+
+</html>
